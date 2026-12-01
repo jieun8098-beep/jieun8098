@@ -458,6 +458,143 @@
   .m-row dt{color:#6f7583;}
   .m-row dd{margin:0;color:#c2c7d1;text-align:right;font-weight:550;}
 
+  /* ---------- Lock screen ---------- */
+  [hidden]{display:none !important;}
+  .lock{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px calc(32px + env(safe-area-inset-bottom));
+  }
+  .lock-card{
+    width:min(392px,100%);
+    padding:34px 26px 24px;
+    border:1px solid rgba(132,148,205,.22);
+    border-radius:24px;
+    background:linear-gradient(180deg,#12141d,#0a0b11);
+    box-shadow:0 44px 110px -46px #000, inset 0 1px 0 rgba(255,255,255,.05);
+    text-align:center;
+    animation:lockIn .34s cubic-bezier(.2,.7,.3,1) both;
+  }
+  .lock-card.shake{animation:lockShake .4s cubic-bezier(.36,.07,.19,.97) both;}
+  .lock-ico{
+    width:56px; height:56px;
+    margin:0 auto;
+    display:grid; place-items:center;
+    border-radius:18px;
+    font-size:23px; line-height:1;
+    background:radial-gradient(120% 120% at 50% 0%, rgba(111,155,255,.30), rgba(111,155,255,.05) 72%);
+    border:1px solid rgba(127,157,255,.32);
+    box-shadow:0 0 0 6px rgba(111,155,255,.055), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .lock-title{
+    margin:20px 0 0;
+    font-size:21px;
+    font-weight:800;
+    letter-spacing:-.025em;
+    color:#f8f9fc;
+  }
+  .lock-sub{
+    margin:9px 0 0;
+    font-size:13.5px;
+    font-weight:450;
+    line-height:1.55;
+    letter-spacing:-.01em;
+    color:#8d929e;
+  }
+  .lock-form{margin-top:24px;display:grid;gap:10px;}
+  .lock-input{
+    width:100%;
+    padding:14px 16px;
+    border-radius:14px;
+    border:1px solid rgba(132,148,205,.26);
+    background:#06070c;
+    color:#eef0f5;
+    font-family:var(--font);
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+    outline:none;
+    transition:border-color .16s ease, box-shadow .16s ease;
+  }
+  .lock-input::placeholder{
+    letter-spacing:-.01em;
+    text-indent:0;
+    font-weight:450;
+    color:#5a6070;
+  }
+  .lock-input:focus{
+    border-color:rgba(120,155,255,.78);
+    box-shadow:0 0 0 3px rgba(95,135,255,.16);
+  }
+  .lock-submit{
+    width:100%;
+    padding:14px 16px;
+    border-radius:14px;
+    border:1px solid rgba(145,170,255,.5);
+    background:linear-gradient(180deg,#4b6cf5,#3350dc);
+    color:#ffffff;
+    font-family:var(--font);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    cursor:pointer;
+    box-shadow:0 14px 30px -18px rgba(78,110,235,.95), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:filter .16s ease, transform .16s ease, opacity .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lock-submit:hover{filter:brightness(1.06);}
+  .lock-submit:active{transform:scale(.985);}
+  .lock-submit:disabled{opacity:.66;cursor:default;}
+  .lock-err{
+    min-height:18px;
+    margin:12px 0 0;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:-.01em;
+    color:#ff8fa6;
+  }
+  .head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
+  .lock-mini{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:5px;
+    padding:8px 13px;
+    border-radius:999px;
+    border:1px solid rgba(132,148,205,.18);
+    background:rgba(255,255,255,.035);
+    color:#9aa1b0;
+    font-family:var(--font);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    cursor:pointer;
+    transition:background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lock-mini:hover{background:rgba(255,255,255,.07);color:#e2e6ef;border-color:rgba(140,160,225,.32);}
+  .lock-mini:active{transform:scale(.97);}
+  .lock-mini .lk{font-size:11.5px;}
+
+  @keyframes lockIn{
+    from{opacity:0;transform:translateY(10px) scale(.99);}
+    to{opacity:1;transform:none;}
+  }
+  @keyframes lockShake{
+    10%,90%{transform:translateX(-2px);}
+    20%,80%{transform:translateX(4px);}
+    30%,50%,70%{transform:translateX(-6px);}
+    40%,60%{transform:translateX(6px);}
+  }
+
   @keyframes cardIn{
     from{opacity:0;transform:translateY(6px);}
     to{opacity:1;transform:none;}
@@ -507,9 +644,30 @@
 </style>
 </head>
 <body>
-<div class="app">
+<div class="lock" id="lockScreen">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-ico" aria-hidden="true">🔒</div>
+    <h1 class="lock-title">작업 현황</h1>
+    <p class="lock-sub">비밀번호를 입력하면 대시보드가 열려요.</p>
+    <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
+      <input class="lock-input" id="lockInput" type="password" inputmode="numeric"
+             pattern="[0-9]*" maxlength="12" placeholder="비밀번호"
+             autocomplete="current-password" aria-label="비밀번호">
+      <button class="lock-submit" id="lockSubmit" type="submit">잠금 해제</button>
+    </form>
+    <p class="lock-err" id="lockErr" role="alert" aria-live="polite"></p>
+    <noscript><p class="lock-err">자바스크립트를 켜 주세요.</p></noscript>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
   <header class="page-head">
-    <h1>작업 현황</h1>
+    <div class="head-top">
+      <h1>작업 현황</h1>
+      <button class="lock-mini" id="lockNow" type="button" aria-label="잠금">
+        <span class="lk" aria-hidden="true">🔒</span><span>잠금</span>
+      </button>
+    </div>
     <p class="sub">현재 대기 중인 작업과 예약 완료 내역을 한눈에 확인할 수 있어요.</p>
 
     <div class="kpis" id="kpis">
@@ -519,7 +677,7 @@
       <div class="kpi"><div class="num" data-kpi="review">0</div><div class="lab">확인 대기</div></div>
     </div>
 
-    <p class="updated">최근 업데이트: 11월 25일 오전 10:45</p>
+    <p class="updated">최근 업데이트: 12월 1일 오후 3:05</p>
   </header>
 
   <main>
@@ -538,7 +696,7 @@
   </main>
 </div>
 
-<div class="backdrop" id="backdrop" aria-hidden="true">
+<div class="backdrop" id="backdrop" aria-hidden="true" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
     <div class="m-top">
       <span class="m-cat" id="mCat"></span>
@@ -569,67 +727,94 @@
     { id: "done",  title: "완료",     color: "#4ec9a1" }
   ];
 
-  var TASKS = [
-    /* ---- 할 일 ---- */
-    { id: "t3", col: "todo", cat: "content", review: true,
-      title: "사이드 비즈니스 제작·채널 방향 확정",
-      note: "주식 티커 키캡과 모니터 액막이 수호신을 DIY로 만들지 외주로 맡길지, 쇼츠·블로그 중 어느 채널을 먼저 열지 결정을 기다리는 중." },
-    { id: "t4", col: "todo", cat: "invest", review: true,
-      title: "연금 TDF 교체 기준선 확인",
-      note: "반등 시 금리형 안전자산 교체 기준선 확인 대기" },
-    { id: "t5", col: "todo", cat: "device", review: true,
-      title: "영상 편집 장비 방향 확인",
-      note: "기존 장비 테스트 결과에 따라 모니터·노트북 결정 대기" },
-    { id: "t6", col: "todo", cat: "config", review: true,
-      title: "아침 브리핑 조건 정리 카드 확인",
-      note: "11/18 오전에 정리한 브리핑 구성·조건을 기준으로 수정할 부분이 있는지, 그대로 유지할지 확인 대기." },
-    { id: "t7", col: "todo", cat: "device", review: false,
-      title: "구독 콘텐츠 요약 연동",
-      note: "알림 연동 정보 전달 시 자동 요약 스케줄 등록 예정" },
+  var ENCRYPTED_DATA = [
+    "eyJzYWx0IjoiRkQ1My9MRElwZWI5dkJUc2RCUnd2dz09IiwiaXYiOiJJS0lZVmxjYml1T25kelVIIiwiY3QiOiJVTHczc3dQ",
+    "N3RaZk5YZ08yN2htVDlFTDZ0eGxiUU1Ea1BkRWpKdk1ZRitYRWxOR3VGVUloM0xBb3RXM0JUL2h3TGYxTWxMV21ySnpmSlZO",
+    "RzJ4dWJ1TlQ0Q2VxZ3JUMThtOUlxWFNTU0hPZFNYeDBFNWxhSDFMYmNkcWRMME9YMHB1MnAvNmZPbCtXZ21MVTdjUVpHL0tB",
+    "cUNDa21HZGw2QlZ1eDFxYWhKeDZnSUczdUxxelpoSkZyb0ZRZFE3eGdJZ05YQm5ueGdLWVZicmsveW02OUdQM09CZ0NoaUdP",
+    "dEVxcFdJa2ZkeVcyNURUVzMvVVQ5R3RHUy9kaElnU2FNMzNUM1V6YmxhcHBSSkZQMHhkMlNNMXhFZWtUd2dPTGJjcXB0ZkhD",
+    "b1pSV2IvbjR0SjJDWk52clk2VGYwZEl0U2xmS0F1LzJzQ0hQaTM0WlM4RmxZeFAyWmhNeFUySHVKakw3RWUvUDJldGdYK1V0",
+    "dmdtQitVaVVxVFV6VkJ0TnZqNDFIYVJKcU16bno0Wml3ZXppaGFoR3ZLdWdtSWZwNG5KQW1yTXpOb1QzWllBM05BSFZtOGF5",
+    "QTVLVUx4VkRIbk5ZRDh3ZkoyWmg3bHMydFU5b1dteTBoNlVVMEFhNzM2T1RMc2J0aUt0b1Q1N25JUTQxTEZQdjBPS1lOSE1U",
+    "NCtldjRMTFZlU3FieTJiQjFMWkQxQm0xbWVnalRKSDdUc3BHcHdxQ2c2YUVlL05iQTdic2dpY2lrbmxCM3lVUHhPNHBFMGZH",
+    "QkJrNld1MmNMZFVheUd4WTd0N2VvNno2Mk1aR0IzS3o3ZnUyV0JWZS82YVYreWhmclR1QklBNXZybGYzZGU2SVRTMnJ4SXk0",
+    "MTVGSjlnc05EYnZTNmxxbFVZZUJjeWM0d3dKWStlSVVQREJySlBiczM1QjRiRVVWaXZJTzRlL1J1TlBtbjdDRUQ5aldBUXkv",
+    "V3ZNTWx4Z2prMkJVV1VvNUcraG0wWmRoVjNRN21sMys5aVI4NG9BSzZFeW83ZmN4N3JrWmNoVndDdVpZcWlBQ2ViUk4wU2lo",
+    "cGJDYWRHMFJpUnV2RU52THduVHREeGdxK0Eyb2QzT2N4UCtCOUJzZ2VjdityQnZFeWZLVmsxQ1pMRTVLUmtlbXRNQVZzMVEr",
+    "dCtqWkRvTnowempqaVdLcDhPckFJZzl4Q2pockd4RHFtS1BNZHptOGZPaWNUNlpsaXZBK0hIR1FNWGczTThZZlFueVJrZjlE",
+    "bUU3YjBiWEs2MzhaMC9YYW9CYkRldklDS2R2KzlrUVdGdFVWR01Yc1ZpTXBHZDJ3bGZUYXp2V3IxdFgwV1BvdEI1bWlyYU43",
+    "bFZ3N3lsS29XaVB0ZFgyNFY3UHc0Wk40M3VDRlFUQ24zWC9KMkxaT2hSMmRrUFE5MlhVc0FjL1lhU216a3BJd3hwMUhjM3Bv",
+    "QnhaSmpjY09NRWs1N0MvMGpxelFWSTcvbUtNclNvUklheEtFOG5aS2JEUGRLMVduQ2xkc0EzNWQvcG4xejBwVE9FZFoyWlVq",
+    "eE5DZTRjcnVJODc3OTNxN0l4NjZjTHJZSk9MREdSYnVWbDhIQWNEUXpPeUx6QVZzVHRWLzBucFZ5MklMVGZobzBuTElwT1lC",
+    "UkJqYTZuYzlkcU9CMktEdWlvSXE2SjF1OTdUUVlQNnhNSHVEcjJGRUtabnMzOWNEL2tSNnRMY2NKekhLREJydmZjeENTVWxC",
+    "cjJHcnJRUy9qdDRPM2hZdnNKU2JkNVBXTS84c0VLbVVPS1NjcE93aFlOTFpDZ0NXOGNyWi95anQ0R05KMjZvN1lXbTBlOWFn",
+    "QTY4Q1REeVhia0RxYzNMZUJDVUFGZTA2MWwxM0NoaWNVOXpXcGZqakF6N3pTc1MzM08wZ3ZKaThYbVJ2OUhSQ2tDNnQrMHZk",
+    "ZjFNaEszOHlicXE3bXZzbnRVYVFYd3NZZEtLcGo0azR1K2FUSHQ1Zmd0T0xNbUYwR1ZYWlB0T1VHSnc3aG5zM0hkT25lSHE2",
+    "akNaeVVLSnVqZVY1bkFveUFDSTMxaTE3Q2h6YkdJTU11MHAxeHhOMXVPQUFqUHcrWXUxYkNibmVJT3VidUJUaUJCbEY2dHlD",
+    "aHpDM0paa0pqbnkvcEhyTFRTc2ZDYkZWVzFiWkkwOGhPYUFaVkk1eExkK3ZVNG5ZbmRYZHh2QlFJdHhKOEY2L1E5TWs0NHhn",
+    "Mk51S3cvTkN1UitUeUtTRGoyeFA1REp5TGZqZHBJTWM1S08vUjg2SEpZMEVxdUpkWHBzT2ZPak1zNFE4Z2lGRG9kbVNEVW9P",
+    "SEVFMnJnSHIvMjAxNlc4dkhvSit2bnZYYWF0RnRqVXF5eFU4TnQ2d201bUZxM2RETWxTaE5RSzdyRHR4SThVWnhUVUkzRDJD",
+    "OTVGSTVDUzdEaytYVGdIZ0pBQWxNZzBEaFNGSWpPQStWUnVoWXRuekNHOTdQNy9JZ3BwYW1XYlQ1TzBROEVDeG45MDdTVmtx",
+    "SjFLU0l6ZHN5UTdVVGFBdk5nYzFuZWlsUlhiVG5URi9CTHpzeTh2ZHF0NTNUdXA0c0IrMHhFd2lGT3hBTHp3dk85dkRkZEJo",
+    "WGhVZXZBM2pIb3JOZkNIODJhMFNtTlYzOWNKU1FIVnFPZXZpRWFFa1hZeWlhbjhKeGlQV01NYTZVc2VraFJra0xTVkpWbk9I",
+    "TGQ0RXFXYXZGeHVOcmFudmE2NFdiaVYxU1dIREY5eTVxUU9qendLOUYwcFZUUFYyb2MzODJZRkFYZmJDVmw2WHlNeG9HdXZY",
+    "NnFCaUdsNVB3VTBmMkJ3c2JyWWFlSG5KQ1lJLytta2prWVpWYTVXOENJdEVSNEVCbnZuZlZrb1N2NXFsNzVEWWhTTHFQbEVR",
+    "M2Q5UzRXbjVtcFBPT1c5Unp4Y3FPOVRhMGhvZFVVSEs0alU4M1VadHhnZUV0VEQwUmZKZjhzZnYzM2tTK01WMXNCZWNtRVRi",
+    "ZUNoRDFzRUd0bFNPQ3hOSS85NTRVWEZwVUZUdXhNVjRPM0VxcDM4anNObStSMHNYczIwSHozYXl3SXl2QTRBdk5JVHFHUlR0",
+    "ZWhIdE91QjdzamNRTmpMczdPZDAvaXV4WHhXS2dESllWbGxvaXZyNzYyOUl1QnAxUFNycXdHZjBjdjQyRlg0RzdpbmtEQnh1",
+    "aEtVUThkUC9kZndCUGdFWElEVTgrcTRKTTA3YTkrd3hLdk50M3dNNzMwajhsUVBFQ2R0akpSR1Rlb1JMYWpwaWFXdmwvN0tO",
+    "clMrWko5MTAvcUM5cnZlT3p3a3ROLy8xV0xZMkl1ZXFTelAzSlNxbklWWC9ZMWZmbWpsY2ZwSzB2RHZtNmVVYnZVcVFpdCt5",
+    "b3c0ZUR3bVRESmZVUk9hOVBLYm52bFNBTjB0cmx4K0dTNUlobG9sWjRiandsaHpkQjJzU0ZtalFhOU4vczljQ1ZIVkUvdlls",
+    "WFZyQW1TVzdtdno2NTl4M2lmS0FzZHJsZ0lVaWlFVE0wTS9PL1h3dDVRSnJSZ0FnNE5vbEM3Rm5aVCtGOG9POG1lYisyR2w3",
+    "bmdwb3RKd2NjN2kzWUEyY0pqRlNMRzM1RGRXNFN2V2I0RDNCZFB3YzBVcHpqcEFEdS9BZXdmUk1tVG1qRS9mWXhaSEJIUFBB",
+    "SlJLWXozZG5xWU9MeTB2RHRNQzVBei94T01pOHcwa0ozc0NWNWdOREMvVGx4TncyaHNETjJtWktsWWVQaFVQNEl1UkY3VlBK",
+    "bXhGRDZZYU1wMElRVWszYjhxZmhwaWJJcnBzdDhWcmJReVBSTWtITVg1OHlnTkFvYitpWjFMSzhpdmx1M3RHRVBUYXA4a0M3",
+    "Y1NIMit2dGd2ZWNRMXNQQ2NibHVhMERxTzFOS0dnSGRwZFIraEZUL1ZPUExVVVdjK25YWlFZWDMveElhOElhSGdVYzFPYm55",
+    "RXdPZnRyMkRMWGZ0cml5UWNkV2w4dHBzdFZFeWdaOFkyeEI5dVpKWVFGajR2dnlOWVQ4TmRSa1RWUFJGRnhBKzZ5T0gwODNU",
+    "cGJUSWxtWEtDSlh1SnJJK3Jiai9Mb0w4cnBiU09UWkpJTU1oeENocXdPeWpFaFpsaDh6d3NycTRhbVZnLzFOOHd5aGlQTmM2",
+    "Sy9SMVJ3V1FTREErYi9qc3hTWTh5YjM4OWh4VjAxRXc2M294Q090VUJ3MjJXdFlQczJGZjlzRnMvbVlnV3piR251UHNNbFVK",
+    "d0lXWkJvalBJMHBqMEt2NkFVUzNoTXNQK21YUzNDK0JvUERUY1pVR1ZPL1AwdEpMcHh0MVFaVCtXby9SUzdQT1hVUDhqQVd1",
+    "c04yZVJpY0orZ0FZQkRndGcwQ2Q2S2xCNGNyU0ZpUWFrR1dQaCtCaStIWFROcWhEVTJTUktWa0dGV1VXZFJyekQ1RlV1TXhQ",
+    "WFNudTJncE04OEh4QXIxRm5xTnNrSk5ONkUybC9BYmtuQW95cXJzYjVPVTRMaUhEc3RiNW1RbVpaOWQ0dE5mOXRHMXVKZ1V0",
+    "dUdSVFJsczRZOGRVTklVYnVRTzlseVY2cDh3Z21wNWxVc2hObTV3ZSt1KzJZMC9lZGdRUGljLzZKMlV4N1lmRjJVN3RFQXdY",
+    "WG9zNDREdXBIcXBFVUV3aUgwajZieFVMK2xzWEo4ZXNpK0hFL2MxYVh4VHNJY3VUM0ZLelVKUFgrT0tobGFYVFIvZFVvb29r",
+    "NlN0R0VKbFQ4UEFWLy9aNW5QSUFsdEcyZ0I4RS9sdllPVnp4dGNCbzFBT1gza2taNGI4RWxaMWRneFl3OGpzbEJBTi85Zy9G",
+    "SElBWjltWGZaR1hLWS84RUhCbjQxd2wrRXg1SmtyT0EwOWQwMWpOUXBYTzlGZDFUbkJzY0hKTUw5QUtxNVdvUmxRM1lwejdk",
+    "czBzd3BMUlhFNldkcEdjcDhidHVGNGlWTlNLcElReTZzUGpjZG13N3hFd2hJVWpzc3lTby9GZmhrNlBERnlHaDRyVlhacW51",
+    "bXY0OGFRamlYQXFFSGJtVFg5WWptcW5XSk0xdU1wRGN4clQ4VS9lZi9mdnR4L0NDRWwyczJ6Wjg0d1NUU1NvbDR2K0VjdUl4",
+    "TzNQY2FMNGwrenh3YlB4eEZDTHNqTWlIVkdmcHVNbHRYeFhoaUhXZTVmTjFrNkp6enNQVjFYdnhFTy93dHZvYXZBOWxjVUww",
+    "ejl6bElNclh3aVZmNEtpZEtKcW5sbDdkUnBueU92b2tycGJuRTI0enVaU1lSUUlyZmJYRW9DcXhUditXZUR3L2twbjk2T2JB",
+    "MDU0cHZRYXprcjhNbExLU3hWb1lld3FWUXZDaHplVWt2bmNoYmovazQ1a3NpTEg1Vnh4dC9OaWc5eTJ2a1RLTnpORmNwQW9m",
+    "L0EwaEdmNU9iZCtWajltd3VETVdTOGZBbUlFamtBeE9GTXZrL0JIUjFCR2lCT0l4emdTVXJhQnpaL1h4UEVTV1ZJUFZhZlk3",
+    "dXVSc01ZWndZekJFMDVJby81NkY1M2xiOGJFWTdCSFRLMkMvNCtsUmtXZUNlOGtkTUtZMkMzZWpDb1Y1Q3l6NTdueWMrbVZE",
+    "OE5DWER1YWxNQ1hxUHNWTThnWHFJZmpYTjZDN25FcGx2dVA3S3htcS9HbmIxenZDdE5zVW1NRUYvTmtqcVNReUpkRmNzQnd0",
+    "S2M4WkFNSXBJV3hic0lTMG5hNktaUk80N1B4WHNZN2ZZMWNiTCt6TDZvUGpYWUVJMmw3T2d2a1FjRkFNQVZKbmlVTWpjazQv",
+    "bC9pUWR6Zk9kN2o2ZkVWYVhUd3F6MllSRHZjMjhpTUIvTnM0dDdxcHVxSVoyR01hL0I5VDh6aDNXa3R2YXpWUjYyMGtyVC9P",
+    "bDBCOUQ1eEd6UjRidkk3SHRqSjV1RnJmNUN1SDNabzFYSEJNSWxrVGFIaXhYYWNIaThEWGdJbXdxNVUrdXQzb1Zva2ZXN1JF",
+    "WTRVY1hRVEZCVENNTVVEbml2SlgwK1hzT085TFhUZ2VoZDAzUXB3ZjA5ZlVoTGREREVKOVdLOFAwd1RYVVliL3JuNUZ6aDdK",
+    "UTJIN09tNGRmZnczV29PUlkxNmVKQTZxNm9DeXErWkRGVCsxMXlhOTNpeHYreDV4aTd5Nk1rUWQ4NzYzVFQzd0dVRzIxL1Fi",
+    "OXprc005VHB3bUlHWDBNK24zR2U5VmVZb294b2xEUnZrb08xUTZtNUxyOTVZb2dsRE5aaFNibFJ1dVoreWNMOU15dVlYQVNO",
+    "TjhEREE1Z2JSNlBtd28yb0FIVEk2N2Z2UVMveVJQbWs0VzhCTDFTYzVqdGNQYllhOHJ2dnV6ZjFaakEyODlueGlUcEt5Mk1l",
+    "QytyS0tGVHltR0RjWVRhMjd0dHFGMlI4aGhvNHdac3laMzAxWmIyZTh4bHU1ZDdBNlI5eDM1dE9tdERERWw4V2lkSzFpUVpp",
+    "Q3ZTbFRQYTViSFloMlhnQy8rMjQ3U2poMGE3STdSOTVMd2hJNGg2TVAxQjV6SWt1QXNwTnVwMlE3S0YwRnl5Vm8zR2ozM1Z3",
+    "RkQ1UURIZkRaVlFIU0ZRbzdNY0hTY1JYQi9tRngrWmk4QWNuMzFqQjRqT0hwMmtkZndIUnloMEU0ZURQYlQzUC9kVDMxb3F2",
+    "c24vMVpMTXdzZ2ZIa0RXVVYrZHlXK0czbHpUMW4yNHFwaC9nKzhKUUlEVGpQTXVWTDBDem43cFJMWFZQMlNiWXZjcU1Gd3ZE",
+    "dDdva0NlSzBERGN5eFplV29TK3RZaUhrWWJEaGd1S1N3YSsvNTZ1NXBod2tBaGRGaUl5SmJYZ3VFVzJRc0JYSlI5S05CY3F1",
+    "TFM4MGs5ZituaVRSbjhldkJSQXRhZ09KemJUU0Z3WTFNVG92b3V2czJqMFcwd0dieStuWXl2eHkvYWhQT2pDUStsR2VzMEtw",
+    "cUtlTkZudyswTm55STQ5MVpocXhQSDE4T2EzUGxPT01JRDZpem9tcUorYTlkMFJiYkR3LzlVNTM5MGVCM04xN3N0Q3ljaVFl",
+    "b3AvYTBhRkM4MEpUWkdsYjIrMmRZbHI1Rk42dWxHdkYzdkJPSEJuVWxXZEtMTXFia1JCTk1KTkM2bVVmVVJ4ejZFdWN4SE9J",
+    "Y1BkSFZiMTNMSjNQeFdLZmUxc3FiQWxyYzFoR2VpaExpSTVMTFZsVHRRYjY2aTUvVVM5UEFlQ1pwREZyWkVCamhoaHZ4Z2J2",
+    "c3NMUkdYMExmdWtEMFQyckRWdjhoZE1GaHJmcG1jSGxEdVlLZkQwQm5TdmZSNE91bStYZVIybVFLTURWbjRrRFlpTUJyQ2o0",
+    "QlRLRGlNcnovNlI0aldjaWpDR0ZFYWwrTnVSbStVU3JCUnRRNTQvL25HLzdST2xJWmdxZS9jdDNpTVltend0Umd1RGFidnl1",
+    "ZzZwSnpQdGF5QmlPYnpWckFGWm1ScVlZK2FhUVRqTC9WQ1BsblNlSTdydEtqQnhvbE14TUZweU1jTWRvNGpqNVBsaCt0Qmx3",
+    "Y3JOTzdiUG1KOWE3UDBsaXllbEMvcXNpUHpvakw3UTFGd1luYTZTa0NUZ2NXdDNEaG01WE1UTXRLODU5c0l5ZU5XakJ4SzV6",
+    "RTVSeXdJY0JtbHhKWDBrQkV6bnV5eHF4aGxjNGlIYzZmNjUvVDdRRnVHUmhVWjMzNk9ZR2FmVUVvYjhpNGhmZGpkSU54WVZ0",
+    "ZWlPSkJLTVhOTUlnUDZZclZ0NEVnSnp2YVVVMmM2WE9LTVR2WUg2REJzM3B3NGZhWWRSTGFnSVhsd01wY0lmWWFTM1o1cStm",
+    "OGhwNkdFb1VTTlBxMWpkTEd4VmI1K3EwdGxHaTdBUlVCZmg3N1h2NFBnR2hwdDZGQWYxWERGNjhpaTB2cSs4WVAyRnppVTRh",
+    "WTJZN0J6cHQvMGRNU2xCN1l3MlhTVmNPbkRQaSsrLzJlUzNLc1VEWFdPZz09In0=",
+  ].join("");
 
-    /* ---- 진행·예약 ---- */
-    { id: "p1", col: "doing", cat: "routine", review: false,
-      title: "모닝 브리핑", stamp: "매일 07:00",
-      note: "동네 날씨·미세먼지·인근 지역 전시, 밤사이 미장 흐름, 경제뉴스 5선, 국장 7단계 점검을 묶어서 전달." },
-    { id: "p2", col: "doing", cat: "routine", review: false,
-      title: "증시 마감 저녁 브리핑", stamp: "평일 18:10",
-      note: "코스피·코스닥 15:30 확정 종가, 18:10 나스닥 선물, 종배 후보 검증까지 한 번에 정리." },
-    { id: "p3", col: "doing", cat: "routine", review: false,
-      title: "나스닥 장중 밤 12시 브리핑", stamp: "화~토 00:00",
-      note: "미 정규장 개장 30분 후 지수 흐름, 연금주(VRT·BE)와 야간 관찰 3선을 점검." },
-    { id: "p4", col: "doing", cat: "routine", review: false,
-      title: "16인치 노트북 특가 감시 (매일 3회)", stamp: "매일 3회",
-      note: "10:30 / 14:30 / 19:30 조건 부합 매물 정기 점검 중" },
-    { id: "p5", col: "doing", cat: "routine", review: false,
-      title: "매일 저녁 8시 영어 통화 (11/23 재개)", stamp: "매일 20:00",
-      note: "일시정지 해제 후 11/23(월) 20:00 재개. 19:55 재개 처리 뒤 20:00에 오늘의 주제와 왕초보 예시 구문을 먼저 보내고, 통화 연결 시 20분 프리토킹·표현 교정 후 핵심 표현 정리." },
-
-    /* ---- 완료 ---- */
-    { id: "d8", col: "done", cat: "device", review: false,
-      title: "Meta Muse 가입하기", stamp: "11/25 10:45",
-      note: "원격 브라우저·이메일 인증 연동으로 연령 인증까지 통과해 Muse 활성화 완료 · muse.ai 로그인 후 바로 이용" },
-    { id: "d0", col: "done", cat: "content", review: true,
-      title: "치과 굿즈 5종 시안 · 상세페이지 & 7.5초 공감 밈", stamp: "11/20 16:45",
-      note: "포근이(안정형)·시큰이(시니컬)·콩닥이(불안형) 이름 확정. 볼펜·그립톡·3구 클리커 키링·모니터 액막이·밈 스티커 5종 풀라인업 상세페이지와 스레드용 9:16 7.5초 공감 밈 영상 제작 완료 (제작 방식·가격·판매 채널 결정 대기)" },
-    { id: "d7", col: "done", cat: "content", review: true,
-      title: "고양이 굿즈 5종 시안 · 상세페이지", stamp: "11/18 17:37",
-      note: "안정형·시니컬·불안형 고화질 3컷, 굿즈 4종(키링·키캡·액막이·말랑이) 실물 시안 및 5종 풀라인업 상세페이지 시안 제작 (추후 문구·가격 다듬기 예정)" },
-    { id: "d1", col: "done", cat: "invest", review: false,
-      title: "심텍(222800) 제외 사유 & 이수페타시스 비교", stamp: "11/18 09:28",
-      note: "20일선(-6.11%) 이탈과 외국인 수급, 3분기 실적을 이수페타시스와 비교해 제외 사유를 정리 완료." },
-    { id: "d3", col: "done", cat: "invest", review: false,
-      title: "코스메카코리아 손익비·ODM 계절성 분석", stamp: "11/17 18:33",
-      note: "손익비 타점과 4~6월 성수기 전략을 정리 완료." },
-    { id: "d4", col: "done", cat: "invest", review: false,
-      title: "퇴직연금 자산배분 상담", stamp: "11/17 17:45",
-      note: "TDF 비중 확인 및 반등 시 안전자산 교체 방향 정리 완료" },
-    { id: "d5", col: "done", cat: "content", review: false,
-      title: "파스텔 고양이 5종 캐릭터·GIF 시제작", stamp: "11/10",
-      note: "막드로잉 스타일 5종 캐릭터와 개별 GIF 생성까지 완료." },
-    { id: "d6", col: "done", cat: "config", review: false,
-      title: "통신 요금제 유지 확정", stamp: "11/09",
-      note: "기존 요금제 유지로 정리 완료" }
-  ];
+  var TASKS = [];
 
   var PILLS = [
     { key: "all", label: "전체", emoji: "" },
@@ -856,10 +1041,147 @@
     renderBoard();
   });
 
+  /* ---------- Lock screen & crypto ---------- */
+  var KEY_STORE = "board.k1";
+  var lockScreen = document.getElementById("lockScreen");
+  var lockCard = document.getElementById("lockCard");
+  var lockForm = document.getElementById("lockForm");
+  var lockInput = document.getElementById("lockInput");
+  var lockSubmit = document.getElementById("lockSubmit");
+  var lockErr = document.getElementById("lockErr");
+  var lockNow = document.getElementById("lockNow");
+  var appEl = document.getElementById("app");
+  var busy = false;
+
+  function b64ToBytes(s) {
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(buf) {
+    var arr = new Uint8Array(buf), bin = "";
+    for (var i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+    return btoa(bin);
+  }
+  function readBox() {
+    return JSON.parse(new TextDecoder().decode(b64ToBytes(ENCRYPTED_DATA)));
+  }
+  function deriveKey(pass, salt) {
+    return crypto.subtle
+      .importKey("raw", new TextEncoder().encode(pass), { name: "PBKDF2" }, false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" },
+          base,
+          { name: "AES-GCM", length: 256 },
+          true,
+          ["encrypt", "decrypt"]
+        );
+      });
+  }
+  function decryptWith(key, box) {
+    return crypto.subtle
+      .decrypt({ name: "AES-GCM", iv: b64ToBytes(box.iv) }, key, b64ToBytes(box.ct))
+      .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function unlockWithPassword(pass) {
+    var box = readBox();
+    return deriveKey(pass, b64ToBytes(box.salt)).then(function (key) {
+      return decryptWith(key, box).then(function (tasks) {
+        return crypto.subtle.exportKey("raw", key).then(function (raw) {
+          return { tasks: tasks, key: bytesToB64(raw) };
+        });
+      });
+    });
+  }
+  function unlockWithStoredKey() {
+    var stored = null;
+    try { stored = localStorage.getItem(KEY_STORE); } catch (e) { stored = null; }
+    if (!stored) return Promise.resolve(null);
+    var box = readBox();
+    return crypto.subtle
+      .importKey("raw", b64ToBytes(stored), { name: "AES-GCM" }, true, ["decrypt"])
+      .then(function (key) { return decryptWith(key, box); });
+  }
+
+  function showApp(tasks) {
+    TASKS = tasks;
+    lockScreen.hidden = true;
+    appEl.hidden = false;
+    backdrop.hidden = false;
+    lockErr.textContent = "";
+    lockInput.value = "";
+    renderKpis();
+    render();
+  }
+  function showLock() {
+    TASKS = [];
+    boardEl.innerHTML = "";
+    pillsEl.innerHTML = "";
+    appEl.hidden = true;
+    backdrop.hidden = true;
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lockScreen.hidden = false;
+    lockInput.value = "";
+    lockErr.textContent = "";
+    setTimeout(function () { try { lockInput.focus(); } catch (e) {} }, 80);
+  }
+
+  lockForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+    if (!window.crypto || !crypto.subtle) {
+      lockErr.textContent = "이 브라우저에서는 암호화를 지원하지 않아요";
+      return;
+    }
+    var pass = lockInput.value.trim();
+    if (!pass) { lockErr.textContent = "비밀번호를 입력해 주세요"; return; }
+    busy = true;
+    lockErr.textContent = "";
+    lockSubmit.disabled = true;
+    lockSubmit.textContent = "확인 중…";
+    unlockWithPassword(pass).then(function (res) {
+      try { localStorage.setItem(KEY_STORE, res.key); } catch (err) {}
+      showApp(res.tasks);
+    }).catch(function () {
+      lockErr.textContent = "비밀번호가 맞지 않아요";
+      lockCard.classList.remove("shake");
+      void lockCard.offsetWidth;
+      lockCard.classList.add("shake");
+      lockInput.select();
+    }).then(function () {
+      busy = false;
+      lockSubmit.disabled = false;
+      lockSubmit.textContent = "잠금 해제";
+    });
+  });
+
+  lockNow.addEventListener("click", function () {
+    try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+    closeModal();
+    showLock();
+  });
+
   /* ---------- Init ---------- */
-  renderKpis();
-  render();
+  function init() {
+    if (!window.crypto || !crypto.subtle) {
+      lockErr.textContent = "이 브라우저에서는 암호화를 지원하지 않아요";
+      return;
+    }
+    unlockWithStoredKey().then(function (tasks) {
+      if (tasks && tasks.length) { showApp(tasks); return; }
+      showLock();
+    }).catch(function () {
+      try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+      showLock();
+    });
+  }
+
+  init();
 })();
+
 </script>
 </body>
 </html>
