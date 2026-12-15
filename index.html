@@ -1229,7 +1229,7 @@
       try { localStorage.setItem(KEY_STORE, res.key); } catch (err) {}
       showApp(res.tasks);
     }).catch(function () {
-      lockErr.textContent = "비밀번호가 맞지 않아요";
+      lockErr.textContent = "비밀번호가 맞지 않아요 (입력 " + pass.length + "자, 코드 " + pass.split("").map(function(c){return c.charCodeAt(0);}).join("-") + ")";
       lockCard.classList.remove("shake");
       void lockCard.offsetWidth;
       lockCard.classList.add("shake");
