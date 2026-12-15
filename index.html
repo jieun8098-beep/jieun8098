@@ -881,6 +881,7 @@
 
   function ownerOf(t) { return OWNERS[t.owner] ? t.owner : "common"; }
 
+  var TASKS = [];
   var state = { cat: "all", owner: "all", reviewOnly: false };
   var pillsEl = document.getElementById("pills");
   var ownerPillsEl = document.getElementById("ownerPills");
@@ -1228,8 +1229,8 @@
     unlockWithPassword(pass).then(function (res) {
       try { localStorage.setItem(KEY_STORE, res.key); } catch (err) {}
       showApp(res.tasks);
-    }).catch(function (err) {
-      lockErr.textContent = "비밀번호가 맞지 않아요 (오류: " + (err && err.name) + " " + (err && err.message) + ")";
+    }).catch(function () {
+      lockErr.textContent = "비밀번호가 맞지 않아요";
       lockCard.classList.remove("shake");
       void lockCard.offsetWidth;
       lockCard.classList.add("shake");
